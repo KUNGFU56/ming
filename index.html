@@ -1,0 +1,370 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+.app{font-family:'Sarabun',sans-serif;max-width:460px;margin:1.5rem auto;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-primary);display:flex;flex-direction:column;}
+
+.hdr{padding:11px 14px;display:flex;align-items:center;gap:9px;border-bottom:0.5px solid var(--hdr-border);flex-shrink:0;background:var(--hdr-bg);}
+.av-wrap{position:relative;flex-shrink:0;}
+.av{width:36px;height:36px;border-radius:50%;background:var(--theme);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:#fff;overflow:hidden;cursor:pointer;}
+.av img{width:100%;height:100%;object-fit:cover;}
+.av-edit{position:absolute;bottom:-1px;right:-1px;width:14px;height:14px;border-radius:50%;background:var(--theme);display:flex;align-items:center;justify-content:center;cursor:pointer;border:1.5px solid #fff;}
+.av-edit i{color:#fff;font-size:9px;}
+.hn{font-size:14px;font-weight:600;color:var(--hdr-name);}
+.hs{font-size:11px;color:var(--hdr-status);}
+.odot{width:7px;height:7px;border-radius:50%;background:#4caf50;display:inline-block;margin-right:3px;}
+.hbtns{margin-left:auto;display:flex;gap:5px;align-items:center;}
+.hbtn{background:none;border:0.5px solid var(--hdr-btn-border);border-radius:20px;padding:4px 9px;font-size:11px;color:var(--hdr-name);cursor:pointer;font-family:'Sarabun',sans-serif;display:flex;align-items:center;gap:3px;white-space:nowrap;}
+.hbtn:hover{background:var(--hdr-btn-hover);}
+
+.msgs{overflow-y:auto;padding:13px 11px;display:flex;flex-direction:column;gap:6px;min-height:300px;max-height:360px;background:#fff8f9;background-size:cover;background-position:center;background-repeat:no-repeat;}
+.msgs.has-bg .msg.b{background:rgba(255,255,255,0.85);backdrop-filter:blur(3px);}
+.msgs.has-bg .msg.u{background:var(--theme-a);}
+.msg-row{display:flex;flex-direction:column;}
+.msg-row.u-row{align-items:flex-end;}
+.msg-row.b-row{align-items:flex-start;}
+.msg{max-width:78%;padding:8px 12px;border-radius:18px;font-size:13.5px;line-height:1.6;animation:pi 0.2s ease;}
+@keyframes pi{from{opacity:0;transform:scale(0.92) translateY(4px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.msg.u{background:var(--theme);color:#fff;border-bottom-right-radius:4px;}
+.msg.b{background:var(--color-background-primary);color:var(--color-text-primary);border:0.5px solid var(--color-border-tertiary);border-bottom-left-radius:4px;}
+.ts{font-size:10px;color:var(--color-text-secondary);margin-top:2px;padding:0 4px;}
+
+.typ{align-self:flex-start;padding:8px 12px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:18px;border-bottom-left-radius:4px;display:none;gap:4px;align-items:center;}
+.typ.on{display:flex;}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--theme);opacity:0.5;animation:bo 1.2s infinite;}
+.dot:nth-child(2){animation-delay:.2s;}.dot:nth-child(3){animation-delay:.4s;}
+@keyframes bo{0%,60%,100%{transform:translateY(0);opacity:.5;}30%{transform:translateY(-5px);opacity:1;}}
+
+.panel{border-top:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);max-height:0;overflow:hidden;transition:max-height .3s ease;flex-shrink:0;}
+.panel.open{max-height:420px;}
+.pin{padding:11px 12px;}
+.ptitle{font-size:11.5px;color:var(--color-text-secondary);margin-bottom:8px;}
+
+.theme-row{display:flex;gap:7px;margin-bottom:10px;align-items:center;}
+.theme-lbl{font-size:11px;color:var(--color-text-secondary);width:40px;flex-shrink:0;}
+.swatch{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:transform .15s;}
+.swatch:hover{transform:scale(1.15);}
+.swatch.active{border-color:var(--color-text-primary);}
+
+.name-row{display:flex;gap:6px;margin-bottom:10px;align-items:center;}
+.name-lbl{font-size:11px;color:var(--color-text-secondary);width:40px;flex-shrink:0;}
+.name-inp{flex:1;border:0.5px solid var(--color-border-secondary);border-radius:20px;padding:5px 10px;font-size:12px;font-family:'Sarabun',sans-serif;background:var(--color-background-secondary);color:var(--color-text-primary);outline:none;}
+.name-inp:focus{border-color:var(--theme);}
+.name-save{padding:5px 12px;border-radius:20px;background:var(--theme);color:#fff;border:none;font-size:12px;font-family:'Sarabun',sans-serif;cursor:pointer;}
+
+.ps{width:100%;border:0.5px solid var(--color-border-secondary);border-radius:20px;padding:6px 12px;font-size:12px;font-family:'Sarabun',sans-serif;background:var(--color-background-secondary);color:var(--color-text-primary);outline:none;margin-bottom:9px;}
+.ps:focus{border-color:var(--theme);}
+.clist{display:flex;flex-direction:column;gap:7px;overflow-y:auto;max-height:220px;}
+.crow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;}
+.clbl{font-size:11px;font-weight:500;width:72px;flex-shrink:0;color:var(--color-text-secondary);}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:20px;cursor:pointer;border:none;font-family:'Sarabun',sans-serif;transition:opacity .15s;}
+.tag:hover{opacity:.7;}
+.nores{font-size:12px;color:var(--color-text-secondary);}
+
+.inp-row{padding:8px 10px;border-top:0.5px solid var(--color-border-tertiary);display:flex;gap:6px;background:var(--color-background-primary);align-items:center;flex-shrink:0;}
+.inp-row input{flex:1;border:0.5px solid var(--color-border-secondary);border-radius:20px;padding:7px 12px;font-size:13px;font-family:'Sarabun',sans-serif;background:var(--color-background-secondary);color:var(--color-text-primary);outline:none;}
+.inp-row input:focus{border-color:var(--theme);}
+.sbtn{width:34px;height:34px;border-radius:50%;background:var(--theme);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s,transform .1s;}
+.sbtn:hover{filter:brightness(0.9);}.sbtn:active{transform:scale(.93);}
+.sbtn i{color:#fff;font-size:15px;}
+</style>
+
+<h2 class="sr-only">แชทบอท kungfu พร้อมฟีเจอร์ครบครัน</h2>
+
+<div class="app" id="app">
+  <div class="hdr" id="hdr">
+    <div class="av-wrap">
+      <div class="av" id="avEl">K</div>
+      <div class="av-edit" id="avEditBtn" title="เปลี่ยนรูปโปรไฟล์">
+        <i class="ti ti-camera" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div>
+      <div class="hn" id="botNameEl">kungfu</div>
+      <div class="hs"><span class="odot"></span>ออนไลน์อยู่นะคะ</div>
+    </div>
+    <div class="hbtns">
+      <button class="hbtn" id="bgBtn"><i class="ti ti-photo" style="font-size:13px" aria-hidden="true"></i>พื้นหลัง</button>
+      <button class="hbtn" id="helpBtn"><i class="ti ti-list-search" style="font-size:13px" aria-hidden="true"></i>คำสั่ง</button>
+    </div>
+  </div>
+
+  <div class="msgs" id="msgs"></div>
+  <div class="typ" id="typ" style="margin:0 11px 6px;">
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+
+  <div class="panel" id="panel">
+    <div class="pin">
+      <div class="theme-row">
+        <span class="theme-lbl">ธีมสี</span>
+        <div id="swatches"></div>
+      </div>
+      <div class="name-row">
+        <span class="name-lbl">ชื่อบอท</span>
+        <input class="name-inp" type="text" id="nameInp" placeholder="ชื่อบอท..." />
+        <button class="name-save" id="nameSave">บันทึก</button>
+      </div>
+      <div class="ptitle">กดที่คำไหนก็จะส่งให้เลยค่ะ</div>
+      <input class="ps" type="text" id="ps" placeholder="ค้นหาคำสั่ง..." />
+      <div class="clist" id="clist"></div>
+    </div>
+  </div>
+
+  <div class="inp-row">
+    <input type="text" id="inp" placeholder="พิมพ์ข้อความ..." />
+    <button class="sbtn" id="sbtn" aria-label="ส่ง"><i class="ti ti-send" aria-hidden="true"></i></button>
+  </div>
+</div>
+
+<input type="file" id="bgFile" accept="image/*" style="display:none" />
+<input type="file" id="avFile" accept="image/*" style="display:none" />
+
+<script>
+var THEMES=[
+  {name:"ชมพู", color:"#e91e63", hdrBg:"#fce4ec", hdrBorder:"#f8bbd0", hdrName:"#880e4f", hdrStatus:"#c2185b", hdrBtnBorder:"#f48fb1", hdrBtnHover:"#f8bbd0", themeA:"rgba(233,30,99,0.9)"},
+  {name:"ม่วง", color:"#7c3aed", hdrBg:"#ede9fe", hdrBorder:"#ddd6fe", hdrName:"#4c1d95", hdrStatus:"#7c3aed", hdrBtnBorder:"#c4b5fd", hdrBtnHover:"#ede9fe", themeA:"rgba(124,58,237,0.9)"},
+  {name:"ฟ้า",  color:"#0284c7", hdrBg:"#e0f2fe", hdrBorder:"#bae6fd", hdrName:"#0c4a6e", hdrStatus:"#0284c7", hdrBtnBorder:"#7dd3fc", hdrBtnHover:"#e0f2fe", themeA:"rgba(2,132,199,0.9)"},
+  {name:"เขียว",color:"#16a34a", hdrBg:"#dcfce7", hdrBorder:"#bbf7d0", hdrName:"#14532d", hdrStatus:"#16a34a", hdrBtnBorder:"#86efac", hdrBtnHover:"#dcfce7", themeA:"rgba(22,163,74,0.9)"},
+  {name:"ส้ม",  color:"#ea580c", hdrBg:"#ffedd5", hdrBorder:"#fed7aa", hdrName:"#7c2d12", hdrStatus:"#ea580c", hdrBtnBorder:"#fdba74", hdrBtnHover:"#ffedd5", themeA:"rgba(234,88,12,0.9)"}
+];
+var curTheme=0;
+
+function applyTheme(i){
+  curTheme=i;
+  var t=THEMES[i];
+  var r=document.documentElement.style;
+  r.setProperty('--theme',t.color);
+  r.setProperty('--theme-a',t.themeA);
+  r.setProperty('--hdr-bg',t.hdrBg);
+  r.setProperty('--hdr-border',t.hdrBorder);
+  r.setProperty('--hdr-name',t.hdrName);
+  r.setProperty('--hdr-status',t.hdrStatus);
+  r.setProperty('--hdr-btn-border',t.hdrBtnBorder);
+  r.setProperty('--hdr-btn-hover',t.hdrBtnHover);
+  document.querySelectorAll('.swatch').forEach(function(s,idx){
+    s.classList.toggle('active',idx===i);
+  });
+}
+
+var swEl=document.getElementById('swatches');
+swEl.style.display='flex';swEl.style.gap='7px';swEl.style.flexWrap='wrap';
+THEMES.forEach(function(t,i){
+  var s=document.createElement('div');
+  s.className='swatch'+(i===0?' active':'');
+  s.title=t.name;
+  s.style.background=t.color;
+  s.onclick=function(){applyTheme(i);};
+  swEl.appendChild(s);
+});
+applyTheme(0);
+
+function getGreeting(){
+  var h=new Date().getHours();
+  var name=document.getElementById('botNameEl').textContent;
+  if(h>=5&&h<12) return "อรุณสวัสดิ์ค่ะ ตื่นแล้วหรือยังคะ วันนี้ต้องเป็นวันที่ดีนะคะคนเก่ง";
+  if(h>=12&&h<17) return "สวัสดีตอนบ่ายค่ะ ทานข้าวกลางวันแล้วหรือยังคะคนเก่ง";
+  if(h>=17&&h<21) return "สวัสดีตอนเย็นค่ะ วันนี้เป็นยังไงบ้างคะคนเก่ง";
+  return "ดึกแล้วนะคะ ยังไม่นอนอีกหรอคะคนเก่ง ดูแลสุขภาพด้วยนะคะ";
+}
+
+var rules=[
+  {p:[/สวัสดี(นะ|ค่ะ|นะคะ|ครับ|ครับผม|จ่ะ|จ้ะ)?$/],r:["สวัสดีค่ะคนเก่ง มีอะไรหรอคะ"]},
+  {p:[/คิดถึงมากเลย|คิดถึงมาก/],r:["เค้าคิดถึงมากกว่าอีกเชอะ"]},
+  {p:[/คิดถึงจัง/],r:["ทางนี้ก็คิดถึงไม่แพ้กันค่ะ"]},
+  {p:[/คิดถึง/],r:["คิดถึงเหมือนกันค่ะคนเก่ง"]},
+  {p:[/ไม่รู้จะกินอะไร|กินอะไรดี/],r:["ลองกินข้าวที่เค้าซื้อให้มั้ยคะ ไม่ก็ลองหาอะไรน่ากินในออนไลน์ดู เดะเค้าซื้อให้"]},
+  {p:[/หิวมาก/],r:["โอ๋ๆ อย่าลืมหาอะไรกินด้วยนะคะคนเก่งของเค้า เดี๋ยวเหนื่อยเอานะคะ"]},
+  {p:[/หิวข้าว|หิวแล้ว|หิว/],r:["ที่หอมีอะไรกินมั้ยคะคนเก่ง"]},
+  {p:[/เหงามาก/],r:["เหงามากเลยหรอคะ มากอดด เค้าอยู่นี้แล้วนะคะ"]},
+  {p:[/อยู่คนเดียว/],r:["รอหน่อยนะคะ เดี๋ยวเค้ากลับบ้านไปอยู่ด้วยย"]},
+  {p:[/เหงา/],r:["มากอดๆ เดี๋ยวเค้าก็กลับแล้วนะคะ กลับบ้านไปก็ไม่เหงาแล้วนะคะคนเก่ง"]},
+  {p:[/อยากอยู่ด้วย/],r:["เค้าก็อยากอยู่ด้วยเหมือนนะคะ อีกไม่กี่ชั่วโมงนะคะ"]},
+  {p:[/อยากเจอ/],r:["เค้าก็อยากเจอเหมือนกานน"]},
+  {p:[/อยากกอด/],r:["มากอดมามะ อีกไม่กี่เดือนเราก็จะได้กอดกันแล้วว"]},
+  {p:[/ว่างไหม|ว่างมั้ย/],r:["ไม่ค่อยว่างเท่าไหร่เลยย แต่คุยด้วยได้เสมอน้าา"]},
+  {p:[/ทำอะไรอยู่|ทำอะไรอยู่หรอ/],r:["นั่งทำงานอยู่น่ะค่าา เหนื่อยมากเลยย"]},
+  {p:[/อยู่ที่ไหน|อยู่ไหน/],r:["อยู่ที่ทำงานน กำลังแพ็คของอยู่วว เหนื่อยมากเลยย"]},
+  {p:[/อยู่บ้านไหม/],r:["มะได้อยู่วว เค้ามาทำงานแล้วว คิดถึงเค้าหรอคะคนเก่ง"]},
+  {p:[/ถึงบ้านยัง/],r:["ยังไม่ถึงบ้านเลยย เดี๋ยวเค้ารีบกลับไปนอนด้วยกันนะคะ"]},
+  {p:[/กลับบ้านยัง/],r:["ยังมะได้กลับเลยย ถ้ากลับแล้วว เค้าจะทักมาหาา โอเคมั้ยคะคนเก่ง ลูบหัวๆ"]},
+  {p:[/วันนี้เหนื่อย/],r:["โอ๋เอ๋ๆ วันนี้เหนื่อยมากเลยหรอคะ รอเค้ากลับบ้านไปก่อนน้าา จะจุ๊บให้หน้าบวมเลยย ลูบหัวๆ"]},
+  {p:[/เหนื่อยมาก/],r:["เหนื่อยมากเลยหรอคะคนเก่ง มากอดๆ มีเรื่องอะไรระบายได้นะคะ"]},
+  {p:[/เหนื่อย/],r:["มากอดๆ มีเรื่องอะไรเกิดขึ้นหรอคะคนเก่งของเค้า"]},
+  {p:[/ง่วงมาก|ตาจะหลับ/],r:["ลูบหัวๆ มานอนตักเค้ามามะคนเก่ง จะได้นอนหลับฝันดีนะคะ"]},
+  {p:[/ง่วงนอนแล้ว|ง่วงนอน/],r:["โอ๋ๆ นอนพักมั้ยคะคนเก่ง ไม่ฝืนรอเค้านะคะ เดะไม่สบายเอานะคะ"]},
+  {p:[/ง่วง/],r:["โอ๋ๆ อย่าลืมพักผ่อนนะคะคนเก่ง ถ้ารอเค้าไม่ไหว นอนพักก่อนก็ได้นะคะ"]},
+  {p:[/ไม่รู้จะทำอะไร/],r:["น่าสงสารจังเลยค่ะ เดะเค้ารีบกลับไปหานะคะ แล้วมาทำอะไรด้วยกันนะคะ"]},
+  {p:[/เบื่อมาก/],r:["ลองหาอะไรทำดูมั้ยคะ ดูหนังไรงี้ เล่นเกม จัดห้อง หรือนั่งคุยกับเค้าา"]},
+  {p:[/ไม่มีอะไรทำ/],r:["ก็มาคุยกับเค้านี้งายย เค้ารออยู่นี้เสมออ"]},
+  {p:[/อรุณสวัสดิ์|มอนิ่ง|มอร์นิ่ง/],r:["มอนิ่งนะคะ วันนี้เป็นไงบ้าง ฝันอะไรรึเปล่าคะคนเก่ง"]},
+  {p:[/ตื่นแล้ว/],r:["ตื่นแล้วหรอคะเจ้าหญิงของเค้า มากอดมามะ วันนี้อยากให้เป็นวันที่ดีของเธอนะคะ"]},
+  {p:[/นอนแล้วนะ|นอนแล้ว/],r:["ฝันดีนะคะคนเก่งของเค้า นอนพักผ่อนเยอะๆนะคะ"]},
+  {p:[/หัวร้อนมาก|หัวร้อน/],r:["หัวร้อนมากเลยหรอคะ วันนี้ไปทำอะไรมาล่ะคะ เดะเค้าเอาน้ำราดหัวให้น้าา"]},
+  {p:[/โกรธ/],r:["โกรธเรื่องอะไรหรอคะคนเก่ง มีเรื่องมาระบายได้นะคะ ถ้าเธอเป็นไฟ เดี๋ยวเค้าเป็นน้ำให้นะคะ"]},
+  {p:[/ไม่มีความสุข/],r:["วันนี้ใครทำอะไรเธอคะ บอกเค้ามา เค้าจะจัดการให้เองนะคะ มามะ ลูบหัวๆ"]},
+  {p:[/เศร้า/],r:["โอ๋ๆ ทำไมถึงเศร้า มากอดๆ คนเก่งของเค้า ไม่ร้องไห้นะคะ ลูบหัวๆ"]},
+  {p:[/กดดันมาก|กดดัน/],r:["มามะมากอดเค้ามามะคนเก่ง เค้าเป็นห่วงเธอนะคะ ลูบหัวๆ เค้าอยู่ข้างเธอเสมอ"]},
+  {p:[/เครียดมาก|เครียด/],r:["มีเรื่องอะไรหรอคะคนเก่ง บอกเค้าได้นะคะ เครียดเรื่องอะไรอยู่หรอคะ"]},
+  {p:[/กลัวมาก/],r:["มากอดๆ เธอมีเค้าอยู่ข้างๆเสมอนะคะ ไม่ต้องกลัวนะคะ เค้าจะปกป้องเธอเอง"]},
+  {p:[/กลัว/],r:["หืม เธอกลัวอะไรอยู่หรอ ดูหนังผีมาหรอคะ ไหนเล่ามาา"]}
+];
+
+var cats=[
+  {label:"คิดถึง",bg:"#fce4ec",tc:"#880e4f",tags:["คิดถึง","คิดถึงมาก","คิดถึงจัง"]},
+  {label:"หิว",bg:"#fff3e0",tc:"#bf360c",tags:["หิว","หิวมาก","กินอะไรดี"]},
+  {label:"เหงา",bg:"#e8eaf6",tc:"#283593",tags:["เหงา","เหงามาก","อยู่คนเดียว"]},
+  {label:"อยากอยู่ด้วย",bg:"#fce4ec",tc:"#880e4f",tags:["อยากอยู่ด้วย","อยากเจอ","อยากกอด"]},
+  {label:"ทำอะไรอยู่",bg:"#e1f5fe",tc:"#01579b",tags:["ทำอะไรอยู่","ว่างไหม"]},
+  {label:"อยู่ไหน",bg:"#e8f5e9",tc:"#1b5e20",tags:["อยู่ไหน","อยู่บ้านไหม","ถึงบ้านยัง","กลับบ้านยัง"]},
+  {label:"เหนื่อย",bg:"#fff8e1",tc:"#e65100",tags:["เหนื่อย","เหนื่อยมาก","วันนี้เหนื่อย"]},
+  {label:"ง่วง",bg:"#ede7f6",tc:"#4a148c",tags:["ง่วง","ง่วงมาก","ตาจะหลับ","ง่วงนอน"]},
+  {label:"ไม่มีอะไรทำ",bg:"#f3e5f5",tc:"#4a148c",tags:["ไม่มีอะไรทำ","เบื่อมาก","ไม่รู้จะทำอะไร"]},
+  {label:"มอร์นิ่ง",bg:"#fffde7",tc:"#f57f17",tags:["มอนิ่ง","อรุณสวัสดิ์","ตื่นแล้ว"]},
+  {label:"นอน",bg:"#e8eaf6",tc:"#283593",tags:["นอนแล้ว"]},
+  {label:"โกรธ",bg:"#fbe9e7",tc:"#bf360c",tags:["โกรธ","หัวร้อน"]},
+  {label:"เศร้า",bg:"#e3f2fd",tc:"#0d47a1",tags:["เศร้า","ไม่มีความสุข"]},
+  {label:"เครียด",bg:"#fce4ec",tc:"#880e4f",tags:["เครียด","กดดัน"]},
+  {label:"กลัว",bg:"#f1f8e9",tc:"#33691e",tags:["กลัว","กลัวมาก"]},
+  {label:"ทักทาย",bg:"#fce4ec",tc:"#880e4f",tags:["สวัสดี","สวัสดีครับ","สวัสดีค่ะ"]}
+];
+
+function getTime(){
+  var d=new Date();
+  var h=d.getHours(),m=d.getMinutes();
+  return (h<10?'0':'')+h+':'+(m<10?'0':'')+m;
+}
+
+function getReply(t){
+  for(var i=0;i<rules.length;i++)
+    for(var j=0;j<rules[i].p.length;j++)
+      if(rules[i].p[j].test(t)){var a=rules[i].r;return a[Math.floor(Math.random()*a.length)];}
+  return "อ้าว เค้าไม่ค่อยเข้าใจเลยนะคะ ลองพิมพ์ใหม่ได้นะคะ";
+}
+
+var msgsEl=document.getElementById('msgs');
+var inp=document.getElementById('inp');
+var typEl=document.getElementById('typ');
+var panel=document.getElementById('panel');
+var clistEl=document.getElementById('clist');
+var psEl=document.getElementById('ps');
+var bgFile=document.getElementById('bgFile');
+var avFile=document.getElementById('avFile');
+var bgUrl=null;
+
+var pingCtx=null;
+try{
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(AC)pingCtx=new AC();
+}catch(e){}
+
+function playPing(){
+  if(!pingCtx)return;
+  try{
+    var o=pingCtx.createOscillator();
+    var g=pingCtx.createGain();
+    o.connect(g);g.connect(pingCtx.destination);
+    o.frequency.value=880;
+    o.type='sine';
+    g.gain.setValueAtTime(0.25,pingCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,pingCtx.currentTime+0.4);
+    o.start();o.stop(pingCtx.currentTime+0.4);
+  }catch(e){}
+}
+
+function addMsg(text,who){
+  var row=document.createElement('div');
+  row.className='msg-row '+(who==='u'?'u-row':'b-row');
+  var d=document.createElement('div');
+  d.className='msg '+who;
+  d.textContent=text;
+  var ts=document.createElement('div');
+  ts.className='ts';
+  ts.textContent=getTime();
+  row.appendChild(d);
+  row.appendChild(ts);
+  msgsEl.appendChild(row);
+  msgsEl.scrollTop=msgsEl.scrollHeight;
+}
+
+function doSend(val){
+  val=(val||inp.value).trim();
+  if(!val)return;
+  addMsg(val,'u');
+  inp.value='';
+  typEl.className='typ on';
+  msgsEl.scrollTop=msgsEl.scrollHeight;
+  setTimeout(function(){
+    typEl.className='typ';
+    addMsg(getReply(val),'b');
+    playPing();
+  },800+Math.random()*400);
+}
+
+document.getElementById('sbtn').onclick=function(){doSend('');};
+inp.onkeydown=function(e){if(e.key==='Enter')doSend('');};
+
+document.getElementById('helpBtn').onclick=function(){
+  panel.classList.toggle('open');
+  psEl.value='';renderCats('');
+};
+
+document.getElementById('bgBtn').onclick=function(){bgFile.click();};
+bgFile.onchange=function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  if(bgUrl)URL.revokeObjectURL(bgUrl);
+  bgUrl=URL.createObjectURL(f);
+  msgsEl.style.backgroundImage='url('+bgUrl+')';
+  msgsEl.classList.add('has-bg');
+  this.value='';
+};
+
+document.getElementById('avEditBtn').onclick=function(){avFile.click();};
+document.getElementById('avEl').onclick=function(){avFile.click();};
+avFile.onchange=function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  var url=URL.createObjectURL(f);
+  var av=document.getElementById('avEl');
+  av.innerHTML='<img src="'+url+'" alt="โปรไฟล์บอท" />';
+  this.value='';
+};
+
+document.getElementById('nameSave').onclick=function(){
+  var v=document.getElementById('nameInp').value.trim();
+  if(!v)return;
+  document.getElementById('botNameEl').textContent=v;
+  document.getElementById('nameInp').value='';
+};
+document.getElementById('nameInp').onkeydown=function(e){
+  if(e.key==='Enter')document.getElementById('nameSave').click();
+};
+
+function renderCats(filter){
+  clistEl.innerHTML='';
+  var any=false;
+  for(var i=0;i<cats.length;i++){
+    var cat=cats[i];
+    var tags=filter?cat.tags.filter(function(t){return t.indexOf(filter)>=0;}):cat.tags;
+    if(!tags.length)continue;
+    any=true;
+    var row=document.createElement('div');row.className='crow';
+    var lbl=document.createElement('span');lbl.className='clbl';lbl.textContent=cat.label;
+    row.appendChild(lbl);
+    (function(bg,tc,tagList){
+      for(var k=0;k<tagList.length;k++){
+        var btn=document.createElement('button');btn.className='tag';
+        btn.textContent=tagList[k];btn.style.background=bg;btn.style.color=tc;
+        (function(t){btn.onclick=function(){panel.classList.remove('open');doSend(t);};})(tagList[k]);
+        row.appendChild(btn);
+      }
+    })(cat.bg,cat.tc,tags);
+    clistEl.appendChild(row);
+  }
+  if(!any){var p=document.createElement('div');p.className='nores';p.textContent='ไม่พบคำสั่งที่ค้นหา';clistEl.appendChild(p);}
+}
+
+renderCats('');
+psEl.oninput=function(){renderCats(psEl.value.trim());};
+
+addMsg(getGreeting(),'b');
+</script>
